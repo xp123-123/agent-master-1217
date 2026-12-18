@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>费用分析 · 辰光 Agent</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app-shell" data-page="analytics-costs" data-required-permission="analytics:read">
+<div class="ambient-grid" aria-hidden="true"></div>
+<aside class="sidebar">
+  <a class="brand" href="index.html" aria-label="辰光 Agent 原型首页">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.4l8.2 4.7v9.8L12 21.6l-8.2-4.7V7.1L12 2.4z" stroke="#fff" stroke-width="1.5"/><path d="M12 7.2l4.4 2.5v4.6L12 16.8l-4.4-2.5V9.7L12 7.2z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="1.2"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></span>
+    <span class="brand-text">
+      <span class="brand-name">辰光 Agent</span>
+      <span class="brand-sub">Enterprise Agent Console</span>
+    </span>
+    <span class="brand-ver">v3.0</span>
+  </a>
+  <nav class="sidebar-nav" aria-label="主导航">
+    <div class="nav-label">平台功能</div>
+    <a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>工作台</span></a><a class="nav-item" href="assistant.html" data-permission="assistant:use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8L18.8 9.7l-4.9 1.9L12 16.5l-1.9-4.9L5.2 9.7l4.9-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>智能助手</span><span class="nav-badge">AI</span></a><a class="nav-item" href="agents.html" data-permission="agent:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.1" fill="currentColor" stroke="none"/><path d="M9 16h6"/></svg><span>Agent管理</span></a><a class="nav-item" href="models.html" data-permission="model:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>模型管理</span></a><a class="nav-item" href="prompts.html" data-permission="prompt:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg><span>Prompt管理</span></a><a class="nav-item" href="knowledge.html" data-permission="knowledge:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>知识库</span></a><a class="nav-item" href="tools.html" data-permission="tool:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-.8-.8-2.2 2.5-2.5z"/></svg><span>工具管理</span></a><a class="nav-item" href="conversations.html" data-permission="conversation:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-3 2V12a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8z"/><path d="M8 11h8M8 15h5"/></svg><span>对话日志</span></a><a class="nav-item is-active" href="analytics-usage.html" data-permission="analytics:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>数据统计</span></a>
+    <div class="nav-group" data-nav-group="system">
+      <div class="nav-label">系统管理</div>
+      <a class="nav-item" href="users.html" data-permission="user:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg><span>用户管理</span></a><a class="nav-item" href="roles.html" data-permission="role:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>角色管理</span></a><a class="nav-item" href="permissions.html" data-permission="permission:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 3 3-2 2-2-2-3 3 2 2-3 3"/></svg><span>权限管理</span></a><a class="nav-item" href="api-keys.html" data-permission="api_key:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>API密钥</span></a><a class="nav-item" href="audit.html" data-permission="audit:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>审计日志</span></a><a class="nav-item" href="alerts.html" data-permission="alert:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10 21h4"/></svg><span>告警规则</span></a><a class="nav-item" href="system-settings.html" data-permission="setting:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg><span>系统配置</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="role-switch">
+      <label for="role-switcher">角色视图</label>
+      <select id="role-switcher" aria-label="切换原型角色视图">
+        <option value="admin">管理员</option>
+        <option value="operator">运营人员</option>
+        <option value="viewer">只读访客</option>
+      </select>
+    </div>
+    <div class="side-user">
+      <span class="avatar js-user-avatar">管</span>
+      <span class="side-user-text">
+        <span class="side-user-name js-user-name">系统管理员</span>
+        <span class="side-user-role js-user-email">admin@chenguang.ai</span>
+        <span class="side-user-role js-user-role">管理员</span>
+      </span>
+      <a class="side-logout" href="login.html" title="退出登录" aria-label="退出登录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg></a>
+    </div>
+  </div>
+</aside>
+<div class="workspace">
+  <header class="topbar">
+  <div class="crumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="sep">/</span><a href="analytics-usage.html">数据统计</a><span class="sep">/</span><span class="current">费用分析</span></div>
+  <div class="topbar-tools">
+    <div class="global-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" placeholder="搜索 Agent、模型、知识库…" aria-label="全局搜索" data-global-search>
+    </div>
+    <a class="icon-btn" href="assistant.html" title="智能助手" aria-label="智能助手"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8L18.8 9.7l-4.9 1.9L12 16.5l-1.9-4.9L5.2 9.7l4.9-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></a>
+    <button type="button" class="icon-btn" title="通知" aria-label="通知" data-notify><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10 21h4"/></svg><span class="dot-alert"></span></button>
+    <a class="topbar-user" href="profile.html" aria-label="个人资料">
+      <span class="avatar avatar--sm js-user-avatar">管</span>
+      <span>
+        <span class="name js-user-name">系统管理员</span>
+        <span class="role js-user-role">管理员</span>
+      </span>
+    </a>
+  </div>
+</header>
+  <main class="content">
+    <div class="page-heading">
+      <div class="page-heading-main">
+        <div class="kicker">成本洞察</div>
+        <h1>费用分析</h1>
+        <p class="page-desc">跟踪平台模型调用费用、预算使用率与模型成本构成，辅助优化调用策略。</p>
+      </div>
+      <div class="heading-actions"><select class="select" aria-label="时间范围"><option>本月</option><option>上月</option><option>本季度</option></select><button type="button" class="btn btn-outline" data-toast="原型演示：费用明细已导出"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>导出费用明细</button></div>
+    </div>
+    
+<div class="chip-row mb-16"><a class="filter-chip" href="analytics-usage.html">用量统计</a><a class="filter-chip is-active" href="analytics-costs.html">费用分析</a><a class="filter-chip" href="analytics-evaluation.html">效果评估</a></div>
+<div class="stat-grid"><div class="stat-card">
+  <div class="stat-top"><span class="stat-label">本月费用</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span></div>
+  <div class="stat-value">¥38,420</div>
+  <div class="stat-meta"><span>较上月 <span class="delta delta--up">+8.6%</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,19.0 29.3,16.0 43.0,13.0 56.7,10.0 70.3,7.0 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,19.0 29.3,16.0 43.0,13.0 56.7,10.0 70.3,7.0 84.0,4.0"/></svg></div>
+</div><div class="stat-card">
+  <div class="stat-top"><span class="stat-label">日均费用</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+  <div class="stat-value">¥1,280</div>
+  <div class="stat-meta"><span>近 30 日 <span class="delta delta--flat">+2.1%</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,18.4 29.3,11.2 43.0,16.6 56.7,7.6 70.3,5.8 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,18.4 29.3,11.2 43.0,16.6 56.7,7.6 70.3,5.8 84.0,4.0"/></svg></div>
+</div><div class="stat-card">
+  <div class="stat-top"><span class="stat-label">单次均价</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span></div>
+  <div class="stat-value">¥0.012</div>
+  <div class="stat-meta"><span>较上周 <span class="delta delta--up">-3.4%</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,4.0 15.7,10.0 29.3,10.0 43.0,16.0 56.7,16.0 70.3,22.0 84.0,22.0 84,26"/><polyline class="spark-line" points="2.0,4.0 15.7,10.0 29.3,10.0 43.0,16.0 56.7,16.0 70.3,22.0 84.0,22.0"/></svg></div>
+</div><div class="stat-card">
+  <div class="stat-top"><span class="stat-label">预算使用率</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></span></div>
+  <div class="stat-value">76.8<small>%</small></div>
+  <div class="stat-meta"><span>月度预算 ¥50,000 <span class="delta delta--flat">剩余 ¥11,580</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,19.1 29.3,16.2 43.0,13.2 56.7,10.3 70.3,6.9 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,19.1 29.3,16.2 43.0,13.2 56.7,10.3 70.3,6.9 84.0,4.0"/></svg></div>
+</div></div>
+<div class="split-3">
+  <section class="panel">
+    <div class="panel-head"><div><div class="panel-title">每日费用趋势</div><div class="panel-subtitle">近 7 日费用（元）</div></div><div class="chip-row"><span class="filter-chip is-active">近 7 天</span><span class="filter-chip">近 30 天</span></div></div>
+    <div class="panel-body">
+      <svg class="chart-svg" viewBox="0 0 720 230" role="img" aria-label="柱状图"><line class="chart-grid-line" x1="38" y1="16.0" x2="706" y2="16.0"/><text class="chart-axis-text" x="4" y="19.0">1,704</text><line class="chart-grid-line" x1="38" y1="77.3" x2="706" y2="77.3"/><text class="chart-axis-text" x="4" y="80.3">1,136</text><line class="chart-grid-line" x1="38" y1="138.7" x2="706" y2="138.7"/><text class="chart-axis-text" x="4" y="141.7">568</text><line class="chart-grid-line" x1="38" y1="200.0" x2="706" y2="200.0"/><text class="chart-axis-text" x="4" y="203.0">0</text><rect class="chart-bar" x="69.7" y="94.2" width="32.0" height="105.8" rx="4"/><text class="chart-axis-text" x="85.7" y="222" text-anchor="middle">12-12</text><rect class="chart-bar" x="165.1" y="79.1" width="32.0" height="120.9" rx="4"/><text class="chart-axis-text" x="181.1" y="222" text-anchor="middle">12-13</text><rect class="chart-bar" x="260.6" y="87.7" width="32.0" height="112.3" rx="4"/><text class="chart-axis-text" x="276.6" y="222" text-anchor="middle">12-14</text><rect class="chart-bar" x="356.0" y="63.9" width="32.0" height="136.1" rx="4"/><text class="chart-axis-text" x="372.0" y="222" text-anchor="middle">12-15</text><rect class="chart-bar" x="451.4" y="72.6" width="32.0" height="127.4" rx="4"/><text class="chart-axis-text" x="467.4" y="222" text-anchor="middle">12-16</text><rect class="chart-bar" x="546.9" y="46.7" width="32.0" height="153.3" rx="4"/><text class="chart-axis-text" x="562.9" y="222" text-anchor="middle">12-17</text><rect class="chart-bar chart-bar--primary" x="642.3" y="61.4" width="32.0" height="138.6" rx="4"/><text class="chart-axis-text" x="658.3" y="222" text-anchor="middle">12-18</text></svg>
+      <div class="chart-legend"><span class="legend-item"><span class="legend-dot"></span>当日费用（元）</span></div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><div class="panel-title">费用构成</div><div class="panel-subtitle">按模型分布</div></div></div>
+    <div class="panel-body">
+      <div class="donut-wrap"><svg class="donut" viewBox="0 0 148 148" aria-hidden="true"><circle class="donut-bg" cx="74" cy="74" r="54"/><circle class="donut-seg-1" cx="74" cy="74" r="54" stroke-dasharray="112.0 227.3" stroke-dashoffset="0.0"/><circle class="donut-seg-2" cx="74" cy="74" r="54" stroke-dasharray="81.4 257.9" stroke-dashoffset="-112.0"/><circle class="donut-seg-3" cx="74" cy="74" r="54" stroke-dasharray="71.3 268.0" stroke-dashoffset="-193.4"/><circle class="donut-seg-4" cx="74" cy="74" r="54" stroke-dasharray="74.6 264.6" stroke-dashoffset="-264.6"/></svg><div class="donut-legend"><div class="donut-row"><span class="legend-dot "></span><span class="name">DeepSeek-V3</span><span class="val">33%</span></div><div class="donut-row"><span class="legend-dot legend-dot--sky"></span><span class="name">Qwen-Max</span><span class="val">24%</span></div><div class="donut-row"><span class="legend-dot legend-dot--teal"></span><span class="name">GPT-4o</span><span class="val">21%</span></div><div class="donut-row"><span class="legend-dot legend-dot--soft"></span><span class="name">Claude 4.5</span><span class="val">22%</span></div></div></div>
+      <div class="divider"></div>
+      <div class="row-between"><span class="muted small">预计月末费用</span><span class="strong mono">¥48,200</span></div>
+    </div>
+  </section>
+</div>
+<div class="split-3 mt-16">
+  <section class="panel panel--flush">
+    <div class="panel-head"><div><div class="panel-title">模型费用明细</div><div class="panel-subtitle">本月累计</div></div><a class="panel-link" href="analytics-usage.html">用量统计 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+    <div class="table-wrap"><table class="table">
+<thead><tr><th>模型</th><th>调用量</th><th>输入 Tokens</th><th>输出 Tokens</th><th>费用</th><th>占比</th></tr></thead>
+<tbody><tr><td><span class="cell-title">DeepSeek-V3</span></td><td><span class="strong">58,420</span></td><td><span class="cell-mono">42.8K</span></td><td><span class="cell-mono">32.6K</span></td><td><span class="cell-mono">¥12,860</span></td><td>33.5%</td></tr><tr><td><span class="cell-title">Qwen-Max</span></td><td><span class="strong">30,840</span></td><td><span class="cell-mono">18.6K</span></td><td><span class="cell-mono">14.2K</span></td><td><span class="cell-mono">¥9,240</span></td><td>24.1%</td></tr><tr><td><span class="cell-title">GPT-4o</span></td><td><span class="strong">23,096</span></td><td><span class="cell-mono">9.8K</span></td><td><span class="cell-mono">8.6K</span></td><td><span class="cell-mono">¥8,120</span></td><td>21.1%</td></tr><tr><td><span class="cell-title">Claude Sonnet 4.5</span></td><td><span class="strong">16,104</span></td><td><span class="cell-mono">6.2K</span></td><td><span class="cell-mono">5.4K</span></td><td><span class="cell-mono">¥6,780</span></td><td>17.6%</td></tr><tr><td><span class="cell-title">其他模型</span></td><td><span class="strong">4,620</span></td><td><span class="cell-mono">2.1K</span></td><td><span class="cell-mono">1.8K</span></td><td><span class="cell-mono">¥1,420</span></td><td>3.7%</td></tr><tr data-empty-row class="is-hidden"><td colspan="6" class="table-empty">未找到匹配的数据，请调整搜索条件</td></tr></tbody>
+</table></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><div class="panel-title">月度预算</div><div class="panel-subtitle">2026 年 12 月</div></div><span class="tag tag--info">正常</span></div>
+    <div class="panel-body">
+      <div class="row-between"><span class="muted small">已使用</span><span class="strong mono">¥38,420 / ¥50,000</span></div>
+      <div class="bar-track mt-8"><div class="bar-fill w-75"></div></div>
+      <div class="row-between mt-8"><span class="muted small">使用率 76.8%</span><span class="muted small">剩余 ¥11,580</span></div>
+      <div class="divider"></div>
+      <div class="stack-sm">
+        <div class="list-row"><span class="list-icon list-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><div class="list-main"><div class="list-title">费用低于预警线</div><div class="list-sub">预警阈值 85% 尚未触发</div></div></div>
+        <div class="list-row"><span class="list-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><div class="list-main"><div class="list-title">建议优化长上下文调用</div><div class="list-sub">多轮长上下文占比 18%，可适当截断</div></div></div>
+      </div>
+      <button type="button" class="btn btn-outline btn-block mt-16" data-permission="setting:update" data-toast="原型演示：预算预警设置已保存">调整预算预警</button>
+    </div>
+  </section>
+</div>
+  </main>
+  <footer class="content-foot">
+    <span>CHENGUANG AGENT · UI PROTOTYPE v3.0</span>
+    <span>PAGE / ANALYTICS COSTS</span>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

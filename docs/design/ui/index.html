@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI 原型总览 · 辰光 Agent</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="gallery-page" data-page="index">
+  <header class="gallery-top">
+    <div class="gallery-brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.4l8.2 4.7v9.8L12 21.6l-8.2-4.7V7.1L12 2.4z" stroke="#fff" stroke-width="1.5"/><path d="M12 7.2l4.4 2.5v4.6L12 16.8l-4.4-2.5V9.7L12 7.2z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="1.2"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></span>
+      <div>
+        <div class="brand-name">辰光 Agent</div>
+        <div class="brand-sub">UI Prototype Map · v3.0</div>
+      </div>
+    </div>
+    <div class="gallery-actions">
+      <a class="btn btn-outline btn-sm" href="login.html">登录页</a>
+      <a class="btn btn-primary btn-sm" href="dashboard.html">进入工作台</a>
+    </div>
+  </header>
+  <main class="gallery-wrap">
+    <section class="gallery-hero">
+      <div>
+        <div class="kicker">辰光 Agent · 全量 UI 原型</div>
+        <h1>商用科技风 · 淡蓝运营控制台</h1>
+        <p>基于 <span class="mono">PROJECT_SPEC_V3.md</span> 与 <span class="mono">docs/design/plans/</span> 设计文档构建。覆盖登录、工作台、Agent、模型、Prompt、知识库、工具、对话、数据统计、系统管理与 RBAC 全流程。所有页面为纯 HTML + CSS + JavaScript 静态原型，含模拟数据与页面跳转，不依赖构建工具。</p>
+        <div class="gallery-meta">
+          <div class="gallery-meta-item"><span class="k">页面总数</span><span class="v">41</span></div>
+          <div class="gallery-meta-item"><span class="k">设计风格</span><span class="v">Light Blueprint</span></div>
+          <div class="gallery-meta-item"><span class="k">主色</span><span class="v">#2F80ED</span></div>
+          <div class="gallery-meta-item"><span class="k">终端</span><span class="v">PC Web</span></div>
+        </div>
+      </div>
+      <div class="gallery-hero-aside">
+        <div class="hero-mini-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>角色视图切换：管理员 / 运营人员 / 只读访客，实时演示 RBAC 菜单与按钮显隐</span></div>
+        <div class="hero-mini-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>资源文件分离：<span class="mono">assets/css/app.css</span> · <span class="mono">assets/js/app.js</span></span></div>
+        <div class="hero-mini-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2"/></svg><span>高清截图：每页对应 <span class="mono">screenshots/*.png</span></span></div>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="gallery-section-head"><h2>设计令牌</h2><span>商用科技 · 淡蓝 · 禁用红/粉</span></div>
+      <div class="token-row">
+        <div class="token-swatch"><div class="token-color swatch-ink"></div><div class="token-meta"><b>#0B1F3A</b>深海墨蓝</div></div>
+        <div class="token-swatch"><div class="token-color swatch-primary"></div><div class="token-meta"><b>#2F80ED</b>主操作蓝</div></div>
+        <div class="token-swatch"><div class="token-color swatch-sky"></div><div class="token-meta"><b>#56B6F7</b>天空浅蓝</div></div>
+        <div class="token-swatch"><div class="token-color swatch-bg"></div><div class="token-meta"><b>#F2F7FD</b>冰蓝底</div></div>
+        <div class="token-swatch"><div class="token-color swatch-teal"></div><div class="token-meta"><b>#0E8F83</b>成功青</div></div>
+        <div class="token-swatch"><div class="token-color swatch-line"></div><div class="token-meta"><b>#D5E4F5</b>边框线</div></div>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+  <div class="gallery-section-head"><h2>入口与核心</h2><span>登录、工作台、智能助手与异常页 · 4 页</span></div>
+  <div class="thumb-grid"><a class="thumb-card" href="login.html"><div class="thumb-body"><div class="thumb-title">登录</div><div class="thumb-path">/login</div><div class="thumb-desc">验证码登录 + 演示账号快捷填充</div><div class="thumb-path">screenshots/login.png</div></div></a><a class="thumb-card" href="dashboard.html"><div class="thumb-body"><div class="thumb-title">工作台</div><div class="thumb-path">/</div><div class="thumb-desc">运行总览、调用趋势与任务动态</div><div class="thumb-path">screenshots/dashboard.png</div></div></a><a class="thumb-card" href="assistant.html"><div class="thumb-body"><div class="thumb-title">智能助手</div><div class="thumb-path">/assistant</div><div class="thumb-desc">默认模型对话、流式输出与消息建议</div><div class="thumb-path">screenshots/assistant.png</div></div></a><a class="thumb-card" href="forbidden.html"><div class="thumb-body"><div class="thumb-title">403 无权限</div><div class="thumb-path">/403</div><div class="thumb-desc">权限不足时的引导页与返回操作</div><div class="thumb-path">screenshots/forbidden.png</div></div></a></div>
+</section><section class="gallery-section">
+  <div class="gallery-section-head"><h2>Agent 管理</h2><span>创建、配置、测试、版本与监控 · 6 页</span></div>
+  <div class="thumb-grid"><a class="thumb-card" href="agents.html"><div class="thumb-body"><div class="thumb-title">Agent 列表</div><div class="thumb-path">/agents</div><div class="thumb-desc">类型筛选、状态与调用指标</div><div class="thumb-path">screenshots/agents.png</div></div></a><a class="thumb-card" href="agent-create.html"><div class="thumb-body"><div class="thumb-title">创建 / 编辑 Agent</div><div class="thumb-path">/agents/create</div><div class="thumb-desc">模型、Prompt、知识与工具配置</div><div class="thumb-path">screenshots/agent-create.png</div></div></a><a class="thumb-card" href="agent-detail.html"><div class="thumb-body"><div class="thumb-title">Agent 详情</div><div class="thumb-path">/agents/:id</div><div class="thumb-desc">配置概览、运行指标与最近对话</div><div class="thumb-path">screenshots/agent-detail.png</div></div></a><a class="thumb-card" href="agent-test.html"><div class="thumb-body"><div class="thumb-title">Agent 测试</div><div class="thumb-path">/agents/:id/test</div><div class="thumb-desc">对话调试与调用指标</div><div class="thumb-path">screenshots/agent-test.png</div></div></a><a class="thumb-card" href="agent-versions.html"><div class="thumb-body"><div class="thumb-title">Agent 版本</div><div class="thumb-path">/agents/:id/versions</div><div class="thumb-desc">版本快照、发布与回滚</div><div class="thumb-path">screenshots/agent-versions.png</div></div></a><a class="thumb-card" href="agent-monitor.html"><div class="thumb-body"><div class="thumb-title">Agent 监控</div><div class="thumb-path">/agents/:id/monitor</div><div class="thumb-desc">调用趋势、延迟与错误分布</div><div class="thumb-path">screenshots/agent-monitor.png</div></div></a></div>
+</section><section class="gallery-section">
+  <div class="gallery-section-head"><h2>模型与 Prompt</h2><span>模型供应商、模型配置与 Prompt 工程 · 7 页</span></div>
+  <div class="thumb-grid"><a class="thumb-card" href="models.html"><div class="thumb-body"><div class="thumb-title">模型管理</div><div class="thumb-path">/models</div><div class="thumb-desc">模型列表、能力标签与价格</div><div class="thumb-path">screenshots/models.png</div></div></a><a class="thumb-card" href="providers.html"><div class="thumb-body"><div class="thumb-title">模型供应商</div><div class="thumb-path">/models/providers</div><div class="thumb-desc">供应商卡片与连接状态</div><div class="thumb-path">screenshots/providers.png</div></div></a><a class="thumb-card" href="model-create.html"><div class="thumb-body"><div class="thumb-title">添加 / 编辑模型</div><div class="thumb-path">/models/create</div><div class="thumb-desc">模型参数、能力与定价</div><div class="thumb-path">screenshots/model-create.png</div></div></a><a class="thumb-card" href="model-test.html"><div class="thumb-body"><div class="thumb-title">模型测试</div><div class="thumb-path">/models/:id/test</div><div class="thumb-desc">提示测试与返回指标</div><div class="thumb-path">screenshots/model-test.png</div></div></a><a class="thumb-card" href="prompts.html"><div class="thumb-body"><div class="thumb-title">Prompt 列表</div><div class="thumb-path">/prompts</div><div class="thumb-desc">分类、标签、状态与使用量</div><div class="thumb-path">screenshots/prompts.png</div></div></a><a class="thumb-card" href="prompt-create.html"><div class="thumb-body"><div class="thumb-title">创建 / 编辑 Prompt</div><div class="thumb-path">/prompts/create</div><div class="thumb-desc">模板编辑、变量与预览</div><div class="thumb-path">screenshots/prompt-create.png</div></div></a><a class="thumb-card" href="prompt-versions.html"><div class="thumb-body"><div class="thumb-title">Prompt 版本</div><div class="thumb-path">/prompts/:id/versions</div><div class="thumb-desc">版本历史、内容对比与回滚</div><div class="thumb-path">screenshots/prompt-versions.png</div></div></a></div>
+</section><section class="gallery-section">
+  <div class="gallery-section-head"><h2>知识库与工具</h2><span>RAG 知识库流程与可复用工具 · 9 页</span></div>
+  <div class="thumb-grid"><a class="thumb-card" href="knowledge.html"><div class="thumb-body"><div class="thumb-title">知识库列表</div><div class="thumb-path">/knowledge</div><div class="thumb-desc">知识库状态、文档与分段统计</div><div class="thumb-path">screenshots/knowledge.png</div></div></a><a class="thumb-card" href="knowledge-create.html"><div class="thumb-body"><div class="thumb-title">创建知识库</div><div class="thumb-path">/knowledge/create</div><div class="thumb-desc">Embedding、分段与检索策略</div><div class="thumb-path">screenshots/knowledge-create.png</div></div></a><a class="thumb-card" href="knowledge-detail.html"><div class="thumb-body"><div class="thumb-title">知识库详情</div><div class="thumb-path">/knowledge/:id</div><div class="thumb-desc">概览、文档与配置摘要</div><div class="thumb-path">screenshots/knowledge-detail.png</div></div></a><a class="thumb-card" href="knowledge-documents.html"><div class="thumb-body"><div class="thumb-title">文档管理</div><div class="thumb-path">/knowledge/:id/documents</div><div class="thumb-desc">上传、处理状态与重试</div><div class="thumb-path">screenshots/knowledge-documents.png</div></div></a><a class="thumb-card" href="knowledge-segments.html"><div class="thumb-body"><div class="thumb-title">分段管理</div><div class="thumb-path">/knowledge/:id/segments</div><div class="thumb-desc">分段列表、编辑与删除</div><div class="thumb-path">screenshots/knowledge-segments.png</div></div></a><a class="thumb-card" href="knowledge-test.html"><div class="thumb-body"><div class="thumb-title">检索测试</div><div class="thumb-path">/knowledge/:id/test</div><div class="thumb-desc">查询、召回结果与相似度</div><div class="thumb-path">screenshots/knowledge-test.png</div></div></a><a class="thumb-card" href="tools.html"><div class="thumb-body"><div class="thumb-title">工具管理</div><div class="thumb-path">/tools</div><div class="thumb-desc">工具列表、类型与调用统计</div><div class="thumb-path">screenshots/tools.png</div></div></a><a class="thumb-card" href="tool-create.html"><div class="thumb-body"><div class="thumb-title">注册 / 编辑工具</div><div class="thumb-path">/tools/create</div><div class="thumb-desc">HTTP API 与函数定义配置</div><div class="thumb-path">screenshots/tool-create.png</div></div></a><a class="thumb-card" href="tool-detail.html"><div class="thumb-body"><div class="thumb-title">工具详情</div><div class="thumb-path">/tools/:id</div><div class="thumb-desc">工具配置、测试与调用日志</div><div class="thumb-path">screenshots/tool-detail.png</div></div></a></div>
+</section><section class="gallery-section">
+  <div class="gallery-section-head"><h2>对话与数据洞察</h2><span>对话链路追踪与运营分析 · 5 页</span></div>
+  <div class="thumb-grid"><a class="thumb-card" href="conversations.html"><div class="thumb-body"><div class="thumb-title">对话日志</div><div class="thumb-path">/conversations</div><div class="thumb-desc">会话列表、Token 与满意度</div><div class="thumb-path">screenshots/conversations.png</div></div></a><a class="thumb-card" href="conversation-detail.html"><div class="thumb-body"><div class="thumb-title">对话详情</div><div class="thumb-path">/conversations/:id</div><div class="thumb-desc">轮次内容与链路追踪步骤</div><div class="thumb-path">screenshots/conversation-detail.png</div></div></a><a class="thumb-card" href="analytics-usage.html"><div class="thumb-body"><div class="thumb-title">用量统计</div><div class="thumb-path">/analytics</div><div class="thumb-desc">调用趋势、模型分布与排行</div><div class="thumb-path">screenshots/analytics-usage.png</div></div></a><a class="thumb-card" href="analytics-costs.html"><div class="thumb-body"><div class="thumb-title">费用分析</div><div class="thumb-path">/analytics/costs</div><div class="thumb-desc">每日费用、预算与明细</div><div class="thumb-path">screenshots/analytics-costs.png</div></div></a><a class="thumb-card" href="analytics-evaluation.html"><div class="thumb-body"><div class="thumb-title">效果评估</div><div class="thumb-path">/analytics/evaluation</div><div class="thumb-desc">满意度、准确率与维度评分</div><div class="thumb-path">screenshots/analytics-evaluation.png</div></div></a></div>
+</section><section class="gallery-section">
+  <div class="gallery-section-head"><h2>RBAC 与系统管理</h2><span>用户、角色、权限与平台配置 · 9 页</span></div>
+  <div class="thumb-grid"><a class="thumb-card" href="users.html"><div class="thumb-body"><div class="thumb-title">用户管理</div><div class="thumb-path">/system/users</div><div class="thumb-desc">用户列表、角色分配与状态</div><div class="thumb-path">screenshots/users.png</div></div></a><a class="thumb-card" href="roles.html"><div class="thumb-body"><div class="thumb-title">角色管理</div><div class="thumb-path">/system/roles</div><div class="thumb-desc">内置角色保护与权限分组弹窗</div><div class="thumb-path">screenshots/roles.png</div></div></a><a class="thumb-card" href="permissions.html"><div class="thumb-body"><div class="thumb-title">权限管理</div><div class="thumb-path">/system/permissions</div><div class="thumb-desc">权限目录、模块标签与编码规范</div><div class="thumb-path">screenshots/permissions.png</div></div></a><a class="thumb-card" href="api-keys.html"><div class="thumb-body"><div class="thumb-title">API 密钥</div><div class="thumb-path">/system/api-keys</div><div class="thumb-desc">密钥脱敏、限流与调用次数</div><div class="thumb-path">screenshots/api-keys.png</div></div></a><a class="thumb-card" href="audit.html"><div class="thumb-body"><div class="thumb-title">审计日志</div><div class="thumb-path">/system/audit</div><div class="thumb-desc">操作审计、筛选与导出</div><div class="thumb-path">screenshots/audit.png</div></div></a><a class="thumb-card" href="alerts.html"><div class="thumb-body"><div class="thumb-title">告警规则</div><div class="thumb-path">/system/alerts</div><div class="thumb-desc">指标条件、通知渠道与状态</div><div class="thumb-path">screenshots/alerts.png</div></div></a><a class="thumb-card" href="system-settings.html"><div class="thumb-body"><div class="thumb-title">系统配置</div><div class="thumb-path">/system/settings</div><div class="thumb-desc">基础设置、默认模型与安全策略</div><div class="thumb-path">screenshots/system-settings.png</div></div></a><a class="thumb-card" href="profile.html"><div class="thumb-body"><div class="thumb-title">个人资料</div><div class="thumb-path">/profile</div><div class="thumb-desc">用户信息、账号安全与最近活动</div><div class="thumb-path">screenshots/profile.png</div></div></a><a class="thumb-card" href="account-settings.html"><div class="thumb-body"><div class="thumb-title">账户设置</div><div class="thumb-path">/settings</div><div class="thumb-desc">偏好、通知与安全设置</div><div class="thumb-path">screenshots/account-settings.png</div></div></a></div>
+</section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

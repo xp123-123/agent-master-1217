@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>审计日志 · 辰光 Agent</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app-shell" data-page="audit" data-required-permission="audit:read">
+<div class="ambient-grid" aria-hidden="true"></div>
+<aside class="sidebar">
+  <a class="brand" href="index.html" aria-label="辰光 Agent 原型首页">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.4l8.2 4.7v9.8L12 21.6l-8.2-4.7V7.1L12 2.4z" stroke="#fff" stroke-width="1.5"/><path d="M12 7.2l4.4 2.5v4.6L12 16.8l-4.4-2.5V9.7L12 7.2z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="1.2"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></span>
+    <span class="brand-text">
+      <span class="brand-name">辰光 Agent</span>
+      <span class="brand-sub">Enterprise Agent Console</span>
+    </span>
+    <span class="brand-ver">v3.0</span>
+  </a>
+  <nav class="sidebar-nav" aria-label="主导航">
+    <div class="nav-label">平台功能</div>
+    <a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>工作台</span></a><a class="nav-item" href="assistant.html" data-permission="assistant:use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8L18.8 9.7l-4.9 1.9L12 16.5l-1.9-4.9L5.2 9.7l4.9-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>智能助手</span><span class="nav-badge">AI</span></a><a class="nav-item" href="agents.html" data-permission="agent:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.1" fill="currentColor" stroke="none"/><path d="M9 16h6"/></svg><span>Agent管理</span></a><a class="nav-item" href="models.html" data-permission="model:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>模型管理</span></a><a class="nav-item" href="prompts.html" data-permission="prompt:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg><span>Prompt管理</span></a><a class="nav-item" href="knowledge.html" data-permission="knowledge:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>知识库</span></a><a class="nav-item" href="tools.html" data-permission="tool:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-.8-.8-2.2 2.5-2.5z"/></svg><span>工具管理</span></a><a class="nav-item" href="conversations.html" data-permission="conversation:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-3 2V12a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8z"/><path d="M8 11h8M8 15h5"/></svg><span>对话日志</span></a><a class="nav-item" href="analytics-usage.html" data-permission="analytics:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>数据统计</span></a>
+    <div class="nav-group" data-nav-group="system">
+      <div class="nav-label">系统管理</div>
+      <a class="nav-item" href="users.html" data-permission="user:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg><span>用户管理</span></a><a class="nav-item" href="roles.html" data-permission="role:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>角色管理</span></a><a class="nav-item" href="permissions.html" data-permission="permission:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 3 3-2 2-2-2-3 3 2 2-3 3"/></svg><span>权限管理</span></a><a class="nav-item" href="api-keys.html" data-permission="api_key:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>API密钥</span></a><a class="nav-item is-active" href="audit.html" data-permission="audit:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>审计日志</span></a><a class="nav-item" href="alerts.html" data-permission="alert:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10 21h4"/></svg><span>告警规则</span></a><a class="nav-item" href="system-settings.html" data-permission="setting:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg><span>系统配置</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="role-switch">
+      <label for="role-switcher">角色视图</label>
+      <select id="role-switcher" aria-label="切换原型角色视图">
+        <option value="admin">管理员</option>
+        <option value="operator">运营人员</option>
+        <option value="viewer">只读访客</option>
+      </select>
+    </div>
+    <div class="side-user">
+      <span class="avatar js-user-avatar">管</span>
+      <span class="side-user-text">
+        <span class="side-user-name js-user-name">系统管理员</span>
+        <span class="side-user-role js-user-email">admin@chenguang.ai</span>
+        <span class="side-user-role js-user-role">管理员</span>
+      </span>
+      <a class="side-logout" href="login.html" title="退出登录" aria-label="退出登录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg></a>
+    </div>
+  </div>
+</aside>
+<div class="workspace">
+  <header class="topbar">
+  <div class="crumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="sep">/</span><span class="current">系统管理</span><span class="sep">/</span><span class="current">审计日志</span></div>
+  <div class="topbar-tools">
+    <div class="global-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" placeholder="搜索 Agent、模型、知识库…" aria-label="全局搜索" data-global-search>
+    </div>
+    <a class="icon-btn" href="assistant.html" title="智能助手" aria-label="智能助手"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8L18.8 9.7l-4.9 1.9L12 16.5l-1.9-4.9L5.2 9.7l4.9-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></a>
+    <button type="button" class="icon-btn" title="通知" aria-label="通知" data-notify><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10 21h4"/></svg><span class="dot-alert"></span></button>
+    <a class="topbar-user" href="profile.html" aria-label="个人资料">
+      <span class="avatar avatar--sm js-user-avatar">管</span>
+      <span>
+        <span class="name js-user-name">系统管理员</span>
+        <span class="role js-user-role">管理员</span>
+      </span>
+    </a>
+  </div>
+</header>
+  <main class="content">
+    <div class="page-heading">
+      <div class="page-heading-main">
+        <div class="kicker">安全审计</div>
+        <h1>审计日志</h1>
+        <p class="page-desc">记录平台关键操作、权限变更与越权拦截事件，支持检索与导出追溯。</p>
+      </div>
+      <div class="heading-actions"><button type="button" class="btn btn-outline" data-toast="原型演示：审计日志已导出"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>导出日志</button></div>
+    </div>
+    
+<div class="stat-grid">
+  <div class="stat-card">
+  <div class="stat-top"><span class="stat-label">今日审计事件</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h4"/></svg></span></div>
+  <div class="stat-value">1,284<small>条</small></div>
+  <div class="stat-meta"><span>全部模块 <span class="delta delta--up">+6.2%</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,19.0 29.3,16.1 43.0,13.1 56.7,9.1 70.3,6.7 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,19.0 29.3,16.1 43.0,13.1 56.7,9.1 70.3,6.7 84.0,4.0"/></svg></div>
+</div>
+  <div class="stat-card">
+  <div class="stat-top"><span class="stat-label">权限变更</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span></div>
+  <div class="stat-value">18<small>条</small></div>
+  <div class="stat-meta"><span>角色 / 用户授权 <span class="delta delta--flat">2 拒绝</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,16.0 29.3,19.0 43.0,13.0 56.7,10.0 70.3,7.0 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,16.0 29.3,19.0 43.0,13.0 56.7,10.0 70.3,7.0 84.0,4.0"/></svg></div>
+</div>
+  <div class="stat-card">
+  <div class="stat-top"><span class="stat-label">配置变更</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg></span></div>
+  <div class="stat-value">32<small>条</small></div>
+  <div class="stat-meta"><span>模型 / Prompt / 系统 <span class="delta delta--up">+4</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,18.4 29.3,14.8 43.0,13.0 56.7,9.4 70.3,5.8 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,18.4 29.3,14.8 43.0,13.0 56.7,9.4 70.3,5.8 84.0,4.0"/></svg></div>
+</div>
+  <div class="stat-card">
+  <div class="stat-top"><span class="stat-label">越权拦截</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+  <div class="stat-value">2<small>条</small></div>
+  <div class="stat-meta"><span>前端菜单已隐藏 <span class="delta delta--flat">403</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,22.0 29.3,22.0 43.0,4.0 56.7,4.0 70.3,4.0 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,22.0 29.3,22.0 43.0,4.0 56.7,4.0 70.3,4.0 84.0,4.0"/></svg></div>
+</div>
+</div>
+<section class="panel panel--flush">
+  <div class="panel-body panel-body--tight"><div class="toolbar">
+  <div class="toolbar-left"><div class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="搜索操作人、动作、目标或 IP…" data-table-search="audit-table" aria-label="搜索操作人、动作、目标或 IP…"></div><button type="button" class="filter-chip is-active">全部</button><button type="button" class="filter-chip">今日</button><button type="button" class="filter-chip">拒绝访问</button><button type="button" class="filter-chip">系统事件</button></div>
+  <div class="toolbar-right"><button type="button" class="btn btn-outline btn-sm" data-toast="原型演示：审计日志已导出"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>导出日志</button></div>
+</div></div>
+  <div class="table-wrap"><table class="table" id="audit-table">
+<thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>模块</th><th>目标</th><th>IP 地址</th><th>结果</th></tr></thead>
+<tbody><tr><td><span class="cell-mono">10:42:18</span></td><td><span class="tag tag--info tag--plain">admin</span></td><td><span class="cell-mono">role.assign_permission</span></td><td>角色管理</td><td>operator</td><td><span class="cell-mono">10.18.2.34</span></td><td><span class="tag tag--ok">成功</span></td></tr><tr><td><span class="cell-mono">10:36:04</span></td><td><span class="tag tag--info tag--plain">operator</span></td><td><span class="cell-mono">agent.publish</span></td><td>Agent管理</td><td>智能客服助手 v2.3.0</td><td><span class="cell-mono">10.18.2.51</span></td><td><span class="tag tag--ok">成功</span></td></tr><tr><td><span class="cell-mono">10:24:56</span></td><td><span class="tag tag--info tag--plain">admin</span></td><td><span class="cell-mono">user.assign_role</span></td><td>用户管理</td><td>zhangsan</td><td><span class="cell-mono">10.18.2.34</span></td><td><span class="tag tag--ok">成功</span></td></tr><tr><td><span class="cell-mono">09:58:12</span></td><td><span class="tag tag--info tag--plain">system</span></td><td><span class="cell-mono">knowledge.index</span></td><td>知识库</td><td>产品手册知识库</td><td><span class="cell-mono">10.18.2.12</span></td><td><span class="tag tag--ok">成功</span></td></tr><tr><td><span class="cell-mono">09:42:31</span></td><td><span class="tag tag--info tag--plain">operator</span></td><td><span class="cell-mono">model.test</span></td><td>模型管理</td><td>Qwen-Max</td><td><span class="cell-mono">10.18.2.51</span></td><td><span class="tag tag--ok">成功</span></td></tr><tr><td><span class="cell-mono">09:20:08</span></td><td><span class="tag tag--info tag--plain">viewer</span></td><td><span class="cell-mono">role.create</span></td><td>角色管理</td><td>—</td><td><span class="cell-mono">10.18.2.77</span></td><td><span class="tag tag--neutral">拒绝 · 403</span></td></tr><tr><td><span class="cell-mono">08:56:44</span></td><td><span class="tag tag--info tag--plain">admin</span></td><td><span class="cell-mono">permission.create</span></td><td>权限管理</td><td>custom:export</td><td><span class="cell-mono">10.18.2.34</span></td><td><span class="tag tag--ok">成功</span></td></tr><tr><td><span class="cell-mono">08:40:02</span></td><td><span class="tag tag--info tag--plain">operator</span></td><td><span class="cell-mono">prompt.publish</span></td><td>Prompt管理</td><td>客服话术模板 v1.4.0</td><td><span class="cell-mono">10.18.2.51</span></td><td><span class="tag tag--ok">成功</span></td></tr><tr><td><span class="cell-mono">08:12:17</span></td><td><span class="tag tag--info tag--plain">admin</span></td><td><span class="cell-mono">system.settings.update</span></td><td>系统配置</td><td>default_model</td><td><span class="cell-mono">10.18.2.34</span></td><td><span class="tag tag--ok">成功</span></td></tr><tr><td><span class="cell-mono">07:48:29</span></td><td><span class="tag tag--info tag--plain">system</span></td><td><span class="cell-mono">alert.trigger</span></td><td>告警规则</td><td>调用量预警</td><td><span class="cell-mono">10.18.2.12</span></td><td><span class="tag tag--gold">警告</span></td></tr><tr data-empty-row class="is-hidden"><td colspan="7" class="table-empty">未找到匹配的数据，请调整搜索条件</td></tr></tbody>
+</table></div>
+  <div class="table-foot">
+  <span>共 1,284 条事件 · 第 1 / 129 页</span>
+  <div class="pagination">
+    <button type="button" class="page-btn" disabled aria-label="上一页">‹</button>
+    <button type="button" class="page-btn is-active">1</button><button type="button" class="page-btn">2</button><button type="button" class="page-btn">3</button><button type="button" class="page-btn">4</button><button type="button" class="page-btn">5</button>
+    <button type="button" class="page-btn" aria-label="下一页">›</button>
+  </div>
+</div>
+</section>
+  </main>
+  <footer class="content-foot">
+    <span>CHENGUANG AGENT · UI PROTOTYPE v3.0</span>
+    <span>PAGE / AUDIT</span>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

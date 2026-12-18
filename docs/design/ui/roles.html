@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>角色管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app-shell" data-page="roles" data-required-permission="role:read">
+<div class="ambient-grid" aria-hidden="true"></div>
+<aside class="sidebar">
+  <a class="brand" href="index.html" aria-label="辰光 Agent 原型首页">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.4l8.2 4.7v9.8L12 21.6l-8.2-4.7V7.1L12 2.4z" stroke="#fff" stroke-width="1.5"/><path d="M12 7.2l4.4 2.5v4.6L12 16.8l-4.4-2.5V9.7L12 7.2z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="1.2"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></span>
+    <span class="brand-text">
+      <span class="brand-name">辰光 Agent</span>
+      <span class="brand-sub">Enterprise Agent Console</span>
+    </span>
+    <span class="brand-ver">v3.0</span>
+  </a>
+  <nav class="sidebar-nav" aria-label="主导航">
+    <div class="nav-label">平台功能</div>
+    <a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>工作台</span></a><a class="nav-item" href="assistant.html" data-permission="assistant:use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8L18.8 9.7l-4.9 1.9L12 16.5l-1.9-4.9L5.2 9.7l4.9-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>智能助手</span><span class="nav-badge">AI</span></a><a class="nav-item" href="agents.html" data-permission="agent:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.1" fill="currentColor" stroke="none"/><path d="M9 16h6"/></svg><span>Agent管理</span></a><a class="nav-item" href="models.html" data-permission="model:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>模型管理</span></a><a class="nav-item" href="prompts.html" data-permission="prompt:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg><span>Prompt管理</span></a><a class="nav-item" href="knowledge.html" data-permission="knowledge:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>知识库</span></a><a class="nav-item" href="tools.html" data-permission="tool:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-.8-.8-2.2 2.5-2.5z"/></svg><span>工具管理</span></a><a class="nav-item" href="conversations.html" data-permission="conversation:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-3 2V12a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8z"/><path d="M8 11h8M8 15h5"/></svg><span>对话日志</span></a><a class="nav-item" href="analytics-usage.html" data-permission="analytics:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>数据统计</span></a>
+    <div class="nav-group" data-nav-group="system">
+      <div class="nav-label">系统管理</div>
+      <a class="nav-item" href="users.html" data-permission="user:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg><span>用户管理</span></a><a class="nav-item is-active" href="roles.html" data-permission="role:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>角色管理</span></a><a class="nav-item" href="permissions.html" data-permission="permission:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 3 3-2 2-2-2-3 3 2 2-3 3"/></svg><span>权限管理</span></a><a class="nav-item" href="api-keys.html" data-permission="api_key:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>API密钥</span></a><a class="nav-item" href="audit.html" data-permission="audit:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>审计日志</span></a><a class="nav-item" href="alerts.html" data-permission="alert:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10 21h4"/></svg><span>告警规则</span></a><a class="nav-item" href="system-settings.html" data-permission="setting:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg><span>系统配置</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="role-switch">
+      <label for="role-switcher">角色视图</label>
+      <select id="role-switcher" aria-label="切换原型角色视图">
+        <option value="admin">管理员</option>
+        <option value="operator">运营人员</option>
+        <option value="viewer">只读访客</option>
+      </select>
+    </div>
+    <div class="side-user">
+      <span class="avatar js-user-avatar">管</span>
+      <span class="side-user-text">
+        <span class="side-user-name js-user-name">系统管理员</span>
+        <span class="side-user-role js-user-email">admin@chenguang.ai</span>
+        <span class="side-user-role js-user-role">管理员</span>
+      </span>
+      <a class="side-logout" href="login.html" title="退出登录" aria-label="退出登录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg></a>
+    </div>
+  </div>
+</aside>
+<div class="workspace">
+  <header class="topbar">
+  <div class="crumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="sep">/</span><span class="current">系统管理</span><span class="sep">/</span><span class="current">角色管理</span></div>
+  <div class="topbar-tools">
+    <div class="global-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" placeholder="搜索 Agent、模型、知识库…" aria-label="全局搜索" data-global-search>
+    </div>
+    <a class="icon-btn" href="assistant.html" title="智能助手" aria-label="智能助手"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8L18.8 9.7l-4.9 1.9L12 16.5l-1.9-4.9L5.2 9.7l4.9-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></a>
+    <button type="button" class="icon-btn" title="通知" aria-label="通知" data-notify><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10 21h4"/></svg><span class="dot-alert"></span></button>
+    <a class="topbar-user" href="profile.html" aria-label="个人资料">
+      <span class="avatar avatar--sm js-user-avatar">管</span>
+      <span>
+        <span class="name js-user-name">系统管理员</span>
+        <span class="role js-user-role">管理员</span>
+      </span>
+    </a>
+  </div>
+</header>
+  <main class="content">
+    <div class="page-heading">
+      <div class="page-heading-main">
+        <div class="kicker">RBAC / 角色</div>
+        <h1>角色管理</h1>
+        <p class="page-desc">维护角色与权限映射；内置角色（admin / operator / viewer）不可删除，admin 角色权限不可编辑。</p>
+      </div>
+      <div class="heading-actions"><a class="btn btn-outline" href="permissions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 3 3-2 2-2-2-3 3 2 2-3 3"/></svg>查看权限目录</a><button type="button" class="btn btn-primary" data-permission="role:create" data-toast="原型演示：创建角色对话框"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>创建角色</button></div>
+    </div>
+    
+<div class="grid-3 mb-16">
+  <div class="stat-card">
+  <div class="stat-top"><span class="stat-label">角色总数</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span></div>
+  <div class="stat-value">5<small>个</small></div>
+  <div class="stat-meta"><span>3 个内置角色 <span class="delta delta--up">+1</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,22.0 29.3,13.0 43.0,13.0 56.7,13.0 70.3,4.0 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,22.0 29.3,13.0 43.0,13.0 56.7,13.0 70.3,4.0 84.0,4.0"/></svg></div>
+</div>
+  <div class="stat-card">
+  <div class="stat-top"><span class="stat-label">权限点</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 3 3-2 2-2-2-3 3 2 2-3 3"/></svg></span></div>
+  <div class="stat-value">50<small>个</small></div>
+  <div class="stat-meta"><span>内置权限目录 <span class="delta delta--flat">+0</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,22.0 29.3,22.0 43.0,22.0 56.7,22.0 70.3,22.0 84.0,22.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,22.0 29.3,22.0 43.0,22.0 56.7,22.0 70.3,22.0 84.0,22.0"/></svg></div>
+</div>
+  <div class="stat-card">
+  <div class="stat-top"><span class="stat-label">已授权用户</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg></span></div>
+  <div class="stat-value">18<small>人</small></div>
+  <div class="stat-meta"><span>覆盖全部账号 <span class="delta delta--up">+3</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,19.0 29.3,16.0 43.0,13.0 56.7,10.0 70.3,7.0 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,19.0 29.3,16.0 43.0,13.0 56.7,10.0 70.3,7.0 84.0,4.0"/></svg></div>
+</div>
+</div>
+<section class="panel panel--flush">
+  <div class="panel-head"><div><div class="panel-title">角色列表</div><div class="panel-subtitle">内置角色不可删除；admin 角色权限不可修改；点击钥匙图标按角色查看并编辑权限</div></div><span class="tag tag--neutral">内置保护已启用</span></div>
+  <div class="table-wrap"><table class="table">
+<thead><tr><th>角色</th><th>描述</th><th>权限数</th><th>用户数</th><th class="col-actions">操作</th></tr></thead>
+<tbody><tr><td><div><div class="row gap-8"><a class="cell-title" href="permissions.html">管理员</a><span class="tag tag--neutral tag--plain">内置</span></div><div class="cell-sub mono">admin</div></div></td><td>系统管理员，拥有全部 50 项权限</td><td><span class="badge-count">50</span></td><td><span class="strong">2</span></td><td><div class="actions">
+          <button type="button" class="icon-btn icon-btn--sm" title="编辑角色" aria-label="编辑角色" data-permission="role:update" data-toast="原型演示：编辑角色名称与描述"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+          
+          
+        </div></td></tr><tr><td><div><div class="row gap-8"><a class="cell-title" href="permissions.html">运营人员</a><span class="tag tag--neutral tag--plain">内置</span></div><div class="cell-sub mono">operator</div></div></td><td>业务模块完整操作权限（25 项）</td><td><span class="badge-count">25</span></td><td><span class="strong">7</span></td><td><div class="actions">
+          <button type="button" class="icon-btn icon-btn--sm" title="编辑角色" aria-label="编辑角色" data-permission="role:update" data-toast="原型演示：编辑角色名称与描述"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+          <button type="button" class="icon-btn icon-btn--sm" title="分配权限" data-permission="role:assign_permission" data-modal-open="assign-perm-modal" data-modal-title="分配权限 · 运营人员（operator）" data-role-perms="assistant:use,agent:read,agent:create,agent:update,agent:delete,agent:publish,model:read,model:create,model:update,model:delete,prompt:read,prompt:create,prompt:update,prompt:delete,prompt:publish,knowledge:read,knowledge:create,knowledge:update,knowledge:delete,tool:read,tool:create,tool:update,tool:delete,conversation:read,analytics:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 3 3-2 2-2-2-3 3 2 2-3 3"/></svg></button>
+          
+        </div></td></tr><tr><td><div><div class="row gap-8"><a class="cell-title" href="permissions.html">只读访客</a><span class="tag tag--neutral tag--plain">内置</span></div><div class="cell-sub mono">viewer</div></div></td><td>业务模块只读权限（8 项）</td><td><span class="badge-count">8</span></td><td><span class="strong">5</span></td><td><div class="actions">
+          <button type="button" class="icon-btn icon-btn--sm" title="编辑角色" aria-label="编辑角色" data-permission="role:update" data-toast="原型演示：编辑角色名称与描述"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+          <button type="button" class="icon-btn icon-btn--sm" title="分配权限" data-permission="role:assign_permission" data-modal-open="assign-perm-modal" data-modal-title="分配权限 · 只读访客（viewer）" data-role-perms="assistant:use,agent:read,model:read,prompt:read,knowledge:read,tool:read,conversation:read,analytics:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 3 3-2 2-2-2-3 3 2 2-3 3"/></svg></button>
+          
+        </div></td></tr><tr><td><div><div class="row gap-8"><a class="cell-title" href="permissions.html">内容运营</a><span class="tag tag--info tag--plain">自定义</span></div><div class="cell-sub mono">content_ops</div></div></td><td>负责知识库、Prompt 与 Agent 的日常维护（12 项）</td><td><span class="badge-count">12</span></td><td><span class="strong">3</span></td><td><div class="actions">
+          <button type="button" class="icon-btn icon-btn--sm" title="编辑角色" aria-label="编辑角色" data-permission="role:update" data-toast="原型演示：编辑角色名称与描述"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+          <button type="button" class="icon-btn icon-btn--sm" title="分配权限" data-permission="role:assign_permission" data-modal-open="assign-perm-modal" data-modal-title="分配权限 · 内容运营（content_ops）" data-role-perms="assistant:use,agent:read,agent:create,agent:update,agent:publish,prompt:read,prompt:create,prompt:update,prompt:publish,knowledge:read,knowledge:create,knowledge:update"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 3 3-2 2-2-2-3 3 2 2-3 3"/></svg></button>
+          <button type="button" class="icon-btn icon-btn--sm" title="删除自定义角色" aria-label="删除自定义角色" data-permission="role:delete" data-toast="原型演示：删除角色需要二次确认"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+        </div></td></tr><tr><td><div><div class="row gap-8"><a class="cell-title" href="permissions.html">审计专员</a><span class="tag tag--info tag--plain">自定义</span></div><div class="cell-sub mono">auditor</div></div></td><td>查看审计日志、对话日志与数据统计（6 项）</td><td><span class="badge-count">6</span></td><td><span class="strong">1</span></td><td><div class="actions">
+          <button type="button" class="icon-btn icon-btn--sm" title="编辑角色" aria-label="编辑角色" data-permission="role:update" data-toast="原型演示：编辑角色名称与描述"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+          <button type="button" class="icon-btn icon-btn--sm" title="分配权限" data-permission="role:assign_permission" data-modal-open="assign-perm-modal" data-modal-title="分配权限 · 审计专员（auditor）" data-role-perms="audit:read,conversation:read,analytics:read,user:read,role:read,permission:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 3 3-2 2-2-2-3 3 2 2-3 3"/></svg></button>
+          <button type="button" class="icon-btn icon-btn--sm" title="删除自定义角色" aria-label="删除自定义角色" data-permission="role:delete" data-toast="原型演示：删除角色需要二次确认"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+        </div></td></tr><tr data-empty-row class="is-hidden"><td colspan="5" class="table-empty">未找到匹配的数据，请调整搜索条件</td></tr></tbody>
+</table></div>
+</section>
+<div class="mt-16"><div class="info-strip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>权限编码统一为 模块:操作；写操作不自动包含读权限，自定义角色请按需同时授予所需读取权限。</div></div></div>
+  </main>
+  <footer class="content-foot">
+    <span>CHENGUANG AGENT · UI PROTOTYPE v3.0</span>
+    <span>PAGE / ROLES</span>
+  </footer>
+</div>
+<div class="modal-backdrop" id="assign-perm-modal" hidden>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="assign-perm-modal-title">
+    <div class="modal-head">
+      <div><div class="modal-title" id="assign-perm-modal-title">分配权限</div><div class="modal-sub">按模块分组勾选权限；保存后下一次请求立即生效</div></div>
+      <button type="button" class="modal-close" data-modal-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-body"><div class="perm-groups"><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>Agent 管理</label><span class="small muted">5 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="agent:read"><span>查看 Agent</span><span class="code">agent:read</span></label><label class="perm-item"><input type="checkbox" value="agent:create"><span>创建 Agent</span><span class="code">agent:create</span></label><label class="perm-item"><input type="checkbox" value="agent:update"><span>编辑 Agent</span><span class="code">agent:update</span></label><label class="perm-item"><input type="checkbox" value="agent:delete"><span>删除 Agent</span><span class="code">agent:delete</span></label><label class="perm-item"><input type="checkbox" value="agent:publish"><span>发布 Agent</span><span class="code">agent:publish</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>模型管理</label><span class="small muted">4 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="model:read"><span>查看模型</span><span class="code">model:read</span></label><label class="perm-item"><input type="checkbox" value="model:create"><span>创建模型</span><span class="code">model:create</span></label><label class="perm-item"><input type="checkbox" value="model:update"><span>编辑模型</span><span class="code">model:update</span></label><label class="perm-item"><input type="checkbox" value="model:delete"><span>删除模型</span><span class="code">model:delete</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>Prompt 管理</label><span class="small muted">5 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="prompt:read"><span>查看 Prompt</span><span class="code">prompt:read</span></label><label class="perm-item"><input type="checkbox" value="prompt:create"><span>创建 Prompt</span><span class="code">prompt:create</span></label><label class="perm-item"><input type="checkbox" value="prompt:update"><span>编辑 Prompt</span><span class="code">prompt:update</span></label><label class="perm-item"><input type="checkbox" value="prompt:delete"><span>删除 Prompt</span><span class="code">prompt:delete</span></label><label class="perm-item"><input type="checkbox" value="prompt:publish"><span>发布 Prompt</span><span class="code">prompt:publish</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>知识库</label><span class="small muted">4 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="knowledge:read"><span>查看知识库</span><span class="code">knowledge:read</span></label><label class="perm-item"><input type="checkbox" value="knowledge:create"><span>创建知识库</span><span class="code">knowledge:create</span></label><label class="perm-item"><input type="checkbox" value="knowledge:update"><span>编辑知识库</span><span class="code">knowledge:update</span></label><label class="perm-item"><input type="checkbox" value="knowledge:delete"><span>删除知识库</span><span class="code">knowledge:delete</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>工具管理</label><span class="small muted">4 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="tool:read"><span>查看工具</span><span class="code">tool:read</span></label><label class="perm-item"><input type="checkbox" value="tool:create"><span>创建工具</span><span class="code">tool:create</span></label><label class="perm-item"><input type="checkbox" value="tool:update"><span>编辑工具</span><span class="code">tool:update</span></label><label class="perm-item"><input type="checkbox" value="tool:delete"><span>删除工具</span><span class="code">tool:delete</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>对话日志</label><span class="small muted">1 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="conversation:read"><span>查看对话日志</span><span class="code">conversation:read</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>数据统计</label><span class="small muted">1 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="analytics:read"><span>查看数据统计</span><span class="code">analytics:read</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>智能助手</label><span class="small muted">1 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="assistant:use"><span>使用智能助手</span><span class="code">assistant:use</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>用户管理</label><span class="small muted">5 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="user:read"><span>查看用户</span><span class="code">user:read</span></label><label class="perm-item"><input type="checkbox" value="user:create"><span>创建用户</span><span class="code">user:create</span></label><label class="perm-item"><input type="checkbox" value="user:update"><span>修改用户</span><span class="code">user:update</span></label><label class="perm-item"><input type="checkbox" value="user:delete"><span>删除用户</span><span class="code">user:delete</span></label><label class="perm-item"><input type="checkbox" value="user:assign_role"><span>分配用户角色</span><span class="code">user:assign_role</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>角色管理</label><span class="small muted">5 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="role:read"><span>查看角色</span><span class="code">role:read</span></label><label class="perm-item"><input type="checkbox" value="role:create"><span>创建角色</span><span class="code">role:create</span></label><label class="perm-item"><input type="checkbox" value="role:update"><span>编辑角色</span><span class="code">role:update</span></label><label class="perm-item"><input type="checkbox" value="role:delete"><span>删除角色</span><span class="code">role:delete</span></label><label class="perm-item"><input type="checkbox" value="role:assign_permission"><span>分配角色权限</span><span class="code">role:assign_permission</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>权限管理</label><span class="small muted">4 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="permission:read"><span>查看权限</span><span class="code">permission:read</span></label><label class="perm-item"><input type="checkbox" value="permission:create"><span>创建权限</span><span class="code">permission:create</span></label><label class="perm-item"><input type="checkbox" value="permission:update"><span>编辑权限</span><span class="code">permission:update</span></label><label class="perm-item"><input type="checkbox" value="permission:delete"><span>删除权限</span><span class="code">permission:delete</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>API密钥</label><span class="small muted">4 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="api_key:read"><span>查看 API 密钥</span><span class="code">api_key:read</span></label><label class="perm-item"><input type="checkbox" value="api_key:create"><span>创建 API 密钥</span><span class="code">api_key:create</span></label><label class="perm-item"><input type="checkbox" value="api_key:update"><span>编辑 API 密钥</span><span class="code">api_key:update</span></label><label class="perm-item"><input type="checkbox" value="api_key:delete"><span>删除 API 密钥</span><span class="code">api_key:delete</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>审计日志</label><span class="small muted">1 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="audit:read"><span>查看审计日志</span><span class="code">audit:read</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>告警规则</label><span class="small muted">4 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="alert:read"><span>查看告警规则</span><span class="code">alert:read</span></label><label class="perm-item"><input type="checkbox" value="alert:create"><span>创建告警规则</span><span class="code">alert:create</span></label><label class="perm-item"><input type="checkbox" value="alert:update"><span>编辑告警规则</span><span class="code">alert:update</span></label><label class="perm-item"><input type="checkbox" value="alert:delete"><span>删除告警规则</span><span class="code">alert:delete</span></label></div>
+</div><div class="perm-group" data-perm-group>
+  <div class="perm-group-head"><label class="check-row"><input type="checkbox" data-group-toggle>系统配置</label><span class="small muted">2 项</span></div>
+  <div class="perm-list"><label class="perm-item"><input type="checkbox" value="setting:read"><span>查看系统配置</span><span class="code">setting:read</span></label><label class="perm-item"><input type="checkbox" value="setting:update"><span>修改系统配置</span><span class="code">setting:update</span></label></div>
+</div></div></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" data-modal-close>取消</button><button type="button" class="btn btn-primary" data-modal-close data-toast="原型演示：角色权限已保存"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg>保存权限</button></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

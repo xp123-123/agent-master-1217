@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app-shell" data-page="users" data-required-permission="user:read">
+<div class="ambient-grid" aria-hidden="true"></div>
+<aside class="sidebar">
+  <a class="brand" href="index.html" aria-label="辰光 Agent 原型首页">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.4l8.2 4.7v9.8L12 21.6l-8.2-4.7V7.1L12 2.4z" stroke="#fff" stroke-width="1.5"/><path d="M12 7.2l4.4 2.5v4.6L12 16.8l-4.4-2.5V9.7L12 7.2z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="1.2"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></span>
+    <span class="brand-text">
+      <span class="brand-name">辰光 Agent</span>
+      <span class="brand-sub">Enterprise Agent Console</span>
+    </span>
+    <span class="brand-ver">v3.0</span>
+  </a>
+  <nav class="sidebar-nav" aria-label="主导航">
+    <div class="nav-label">平台功能</div>
+    <a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>工作台</span></a><a class="nav-item" href="assistant.html" data-permission="assistant:use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8L18.8 9.7l-4.9 1.9L12 16.5l-1.9-4.9L5.2 9.7l4.9-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>智能助手</span><span class="nav-badge">AI</span></a><a class="nav-item" href="agents.html" data-permission="agent:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.1" fill="currentColor" stroke="none"/><path d="M9 16h6"/></svg><span>Agent管理</span></a><a class="nav-item" href="models.html" data-permission="model:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>模型管理</span></a><a class="nav-item" href="prompts.html" data-permission="prompt:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg><span>Prompt管理</span></a><a class="nav-item" href="knowledge.html" data-permission="knowledge:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>知识库</span></a><a class="nav-item" href="tools.html" data-permission="tool:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-.8-.8-2.2 2.5-2.5z"/></svg><span>工具管理</span></a><a class="nav-item" href="conversations.html" data-permission="conversation:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-3 2V12a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8z"/><path d="M8 11h8M8 15h5"/></svg><span>对话日志</span></a><a class="nav-item" href="analytics-usage.html" data-permission="analytics:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>数据统计</span></a>
+    <div class="nav-group" data-nav-group="system">
+      <div class="nav-label">系统管理</div>
+      <a class="nav-item is-active" href="users.html" data-permission="user:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg><span>用户管理</span></a><a class="nav-item" href="roles.html" data-permission="role:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>角色管理</span></a><a class="nav-item" href="permissions.html" data-permission="permission:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 3 3-2 2-2-2-3 3 2 2-3 3"/></svg><span>权限管理</span></a><a class="nav-item" href="api-keys.html" data-permission="api_key:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>API密钥</span></a><a class="nav-item" href="audit.html" data-permission="audit:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>审计日志</span></a><a class="nav-item" href="alerts.html" data-permission="alert:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10 21h4"/></svg><span>告警规则</span></a><a class="nav-item" href="system-settings.html" data-permission="setting:read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg><span>系统配置</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="role-switch">
+      <label for="role-switcher">角色视图</label>
+      <select id="role-switcher" aria-label="切换原型角色视图">
+        <option value="admin">管理员</option>
+        <option value="operator">运营人员</option>
+        <option value="viewer">只读访客</option>
+      </select>
+    </div>
+    <div class="side-user">
+      <span class="avatar js-user-avatar">管</span>
+      <span class="side-user-text">
+        <span class="side-user-name js-user-name">系统管理员</span>
+        <span class="side-user-role js-user-email">admin@chenguang.ai</span>
+        <span class="side-user-role js-user-role">管理员</span>
+      </span>
+      <a class="side-logout" href="login.html" title="退出登录" aria-label="退出登录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg></a>
+    </div>
+  </div>
+</aside>
+<div class="workspace">
+  <header class="topbar">
+  <div class="crumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="sep">/</span><span class="current">系统管理</span><span class="sep">/</span><span class="current">用户管理</span></div>
+  <div class="topbar-tools">
+    <div class="global-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" placeholder="搜索 Agent、模型、知识库…" aria-label="全局搜索" data-global-search>
+    </div>
+    <a class="icon-btn" href="assistant.html" title="智能助手" aria-label="智能助手"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8L18.8 9.7l-4.9 1.9L12 16.5l-1.9-4.9L5.2 9.7l4.9-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></a>
+    <button type="button" class="icon-btn" title="通知" aria-label="通知" data-notify><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10 21h4"/></svg><span class="dot-alert"></span></button>
+    <a class="topbar-user" href="profile.html" aria-label="个人资料">
+      <span class="avatar avatar--sm js-user-avatar">管</span>
+      <span>
+        <span class="name js-user-name">系统管理员</span>
+        <span class="role js-user-role">管理员</span>
+      </span>
+    </a>
+  </div>
+</header>
+  <main class="content">
+    <div class="page-heading">
+      <div class="page-heading-main">
+        <div class="kicker">RBAC / 用户</div>
+        <h1>用户管理</h1>
+        <p class="page-desc">管理平台登录账号、启用状态与角色分配；内置角色不可删除；分配角色后用户权限即时生效。</p>
+      </div>
+      <div class="heading-actions"><button type="button" class="btn btn-outline" data-toast="原型演示：用户列表已导出"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>导出用户</button><button type="button" class="btn btn-primary" data-permission="user:create" data-toast="原型演示：添加用户对话框"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>添加用户</button></div>
+    </div>
+    
+<div class="stat-grid">
+  <div class="stat-card">
+  <div class="stat-top"><span class="stat-label">用户总数</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg></span></div>
+  <div class="stat-value">18<small>人</small></div>
+  <div class="stat-meta"><span>本月新增 <span class="delta delta--up">+3</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,19.0 29.3,16.0 43.0,13.0 56.7,10.0 70.3,7.0 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,19.0 29.3,16.0 43.0,13.0 56.7,10.0 70.3,7.0 84.0,4.0"/></svg></div>
+</div>
+  <div class="stat-card">
+  <div class="stat-top"><span class="stat-label">启用中</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span></div>
+  <div class="stat-value">17<small>人</small></div>
+  <div class="stat-meta"><span>正常登录 <span class="delta delta--flat">1 禁用</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,19.0 29.3,16.0 43.0,13.0 56.7,10.0 70.3,7.0 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,19.0 29.3,16.0 43.0,13.0 56.7,10.0 70.3,7.0 84.0,4.0"/></svg></div>
+</div>
+  <div class="stat-card">
+  <div class="stat-top"><span class="stat-label">管理员</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span></div>
+  <div class="stat-value">2<small>人</small></div>
+  <div class="stat-meta"><span>超管 / admin <span class="delta delta--flat">内置角色</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,22.0 29.3,22.0 43.0,22.0 56.7,22.0 70.3,22.0 84.0,22.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,22.0 29.3,22.0 43.0,22.0 56.7,22.0 70.3,22.0 84.0,22.0"/></svg></div>
+</div>
+  <div class="stat-card">
+  <div class="stat-top"><span class="stat-label">今日活跃</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span></div>
+  <div class="stat-value">11<small>人</small></div>
+  <div class="stat-meta"><span>近 24 小时登录 <span class="delta delta--up">+2</span></span><svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polygon class="spark-area" points="2,26 2.0,22.0 15.7,17.5 29.3,17.5 43.0,13.0 56.7,8.5 70.3,8.5 84.0,4.0 84,26"/><polyline class="spark-line" points="2.0,22.0 15.7,17.5 29.3,17.5 43.0,13.0 56.7,8.5 70.3,8.5 84.0,4.0"/></svg></div>
+</div>
+</div>
+<section class="panel panel--flush">
+  <div class="panel-body panel-body--tight"><div class="toolbar">
+  <div class="toolbar-left"><div class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="搜索用户名、姓名或邮箱…" data-table-search="users-table" aria-label="搜索用户名、姓名或邮箱…"></div><button type="button" class="filter-chip is-active">全部角色</button><button type="button" class="filter-chip">管理员</button><button type="button" class="filter-chip">运营人员</button><button type="button" class="filter-chip">只读访客</button></div>
+  <div class="toolbar-right"></div>
+</div></div>
+  <div class="table-wrap"><table class="table" id="users-table">
+<thead><tr><th class="col-check"><input type="checkbox" aria-label="全选"></th><th>用户</th><th>邮箱</th><th>角色</th><th>状态</th><th>最后登录</th><th class="col-actions">操作</th></tr></thead>
+<tbody><tr><td class="col-check"><input type="checkbox" aria-label="选择行"></td><td><div class="row"><span class="avatar avatar--sm avatar--light">管</span><div><div class="cell-title">系统管理员</div><div class="cell-sub mono">@admin</div></div></div></td><td><span class="cell-mono">admin@chenguang.ai</span></td><td><span class="tag tag--indigo tag--plain">管理员</span> <span class="tag tag--neutral tag--plain">内置</span></td><td><span class="tag tag--ok">正常</span></td><td>2026-12-18 09:12</td><td><div class="actions">
+              <button type="button" class="icon-btn icon-btn--sm" title="分配角色" data-permission="user:assign_role" data-modal-open="assign-role-modal" data-modal-title="分配角色 · 系统管理员（admin）" data-user-roles="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></button>
+              <button type="button" class="icon-btn icon-btn--sm" title="删除用户" data-permission="user:delete" data-toast="原型演示：删除用户需要二次确认"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+            </div></td></tr><tr><td class="col-check"><input type="checkbox" aria-label="选择行"></td><td><div class="row"><span class="avatar avatar--sm avatar--light">周</span><div><div class="cell-title">周航</div><div class="cell-sub mono">@operator</div></div></div></td><td><span class="cell-mono">operator@chenguang.ai</span></td><td><span class="tag tag--info tag--plain">运营人员</span> <span class="tag tag--neutral tag--plain">内置</span></td><td><span class="tag tag--ok">正常</span></td><td>2026-12-18 10:20</td><td><div class="actions">
+              <button type="button" class="icon-btn icon-btn--sm" title="分配角色" data-permission="user:assign_role" data-modal-open="assign-role-modal" data-modal-title="分配角色 · 周航（operator）" data-user-roles="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></button>
+              <button type="button" class="icon-btn icon-btn--sm" title="删除用户" data-permission="user:delete" data-toast="原型演示：删除用户需要二次确认"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+            </div></td></tr><tr><td class="col-check"><input type="checkbox" aria-label="选择行"></td><td><div class="row"><span class="avatar avatar--sm avatar--light">许</span><div><div class="cell-title">许宁</div><div class="cell-sub mono">@viewer</div></div></div></td><td><span class="cell-mono">viewer@chenguang.ai</span></td><td><span class="tag tag--info tag--plain">只读访客</span> <span class="tag tag--neutral tag--plain">内置</span></td><td><span class="tag tag--ok">正常</span></td><td>2026-12-18 08:46</td><td><div class="actions">
+              <button type="button" class="icon-btn icon-btn--sm" title="分配角色" data-permission="user:assign_role" data-modal-open="assign-role-modal" data-modal-title="分配角色 · 许宁（viewer）" data-user-roles="viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></button>
+              <button type="button" class="icon-btn icon-btn--sm" title="删除用户" data-permission="user:delete" data-toast="原型演示：删除用户需要二次确认"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+            </div></td></tr><tr><td class="col-check"><input type="checkbox" aria-label="选择行"></td><td><div class="row"><span class="avatar avatar--sm avatar--light">张</span><div><div class="cell-title">张三</div><div class="cell-sub mono">@zhangsan</div></div></div></td><td><span class="cell-mono">zhangsan@chenguang.ai</span></td><td><span class="tag tag--info tag--plain">运营人员</span> <span class="tag tag--neutral tag--plain">内置</span></td><td><span class="tag tag--ok">正常</span></td><td>2026-12-17 18:32</td><td><div class="actions">
+              <button type="button" class="icon-btn icon-btn--sm" title="分配角色" data-permission="user:assign_role" data-modal-open="assign-role-modal" data-modal-title="分配角色 · 张三（zhangsan）" data-user-roles="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></button>
+              <button type="button" class="icon-btn icon-btn--sm" title="删除用户" data-permission="user:delete" data-toast="原型演示：删除用户需要二次确认"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+            </div></td></tr><tr><td class="col-check"><input type="checkbox" aria-label="选择行"></td><td><div class="row"><span class="avatar avatar--sm avatar--light">陈</span><div><div class="cell-title">陈晨</div><div class="cell-sub mono">@chenchen</div></div></div></td><td><span class="cell-mono">chenchen@chenguang.ai</span></td><td><span class="tag tag--info tag--plain">运营人员</span> <span class="tag tag--neutral tag--plain">内置</span></td><td><span class="tag tag--ok">正常</span></td><td>2026-12-17 16:04</td><td><div class="actions">
+              <button type="button" class="icon-btn icon-btn--sm" title="分配角色" data-permission="user:assign_role" data-modal-open="assign-role-modal" data-modal-title="分配角色 · 陈晨（chenchen）" data-user-roles="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></button>
+              <button type="button" class="icon-btn icon-btn--sm" title="删除用户" data-permission="user:delete" data-toast="原型演示：删除用户需要二次确认"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+            </div></td></tr><tr><td class="col-check"><input type="checkbox" aria-label="选择行"></td><td><div class="row"><span class="avatar avatar--sm avatar--light">李</span><div><div class="cell-title">李然</div><div class="cell-sub mono">@liran</div></div></div></td><td><span class="cell-mono">liran@chenguang.ai</span></td><td><span class="tag tag--info tag--plain">只读访客</span> <span class="tag tag--neutral tag--plain">内置</span></td><td><span class="tag tag--ok">正常</span></td><td>2026-12-16 14:18</td><td><div class="actions">
+              <button type="button" class="icon-btn icon-btn--sm" title="分配角色" data-permission="user:assign_role" data-modal-open="assign-role-modal" data-modal-title="分配角色 · 李然（liran）" data-user-roles="viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></button>
+              <button type="button" class="icon-btn icon-btn--sm" title="删除用户" data-permission="user:delete" data-toast="原型演示：删除用户需要二次确认"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+            </div></td></tr><tr><td class="col-check"><input type="checkbox" aria-label="选择行"></td><td><div class="row"><span class="avatar avatar--sm avatar--light">王</span><div><div class="cell-title">王悦</div><div class="cell-sub mono">@wangyue</div></div></div></td><td><span class="cell-mono">wangyue@chenguang.ai</span></td><td><span class="tag tag--info tag--plain">运营人员</span> <span class="tag tag--neutral tag--plain">内置</span></td><td><span class="tag tag--ok">正常</span></td><td>2026-12-16 09:56</td><td><div class="actions">
+              <button type="button" class="icon-btn icon-btn--sm" title="分配角色" data-permission="user:assign_role" data-modal-open="assign-role-modal" data-modal-title="分配角色 · 王悦（wangyue）" data-user-roles="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></button>
+              <button type="button" class="icon-btn icon-btn--sm" title="删除用户" data-permission="user:delete" data-toast="原型演示：删除用户需要二次确认"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+            </div></td></tr><tr><td class="col-check"><input type="checkbox" aria-label="选择行"></td><td><div class="row"><span class="avatar avatar--sm avatar--light">赵</span><div><div class="cell-title">赵启</div><div class="cell-sub mono">@zhaoqi</div></div></div></td><td><span class="cell-mono">zhaoqi@chenguang.ai</span></td><td><span class="tag tag--neutral tag--plain">未分配</span></td><td><span class="tag tag--neutral">已禁用</span></td><td>2026-12-15 11:42</td><td><div class="actions">
+              <button type="button" class="icon-btn icon-btn--sm" title="分配角色" data-permission="user:assign_role" data-modal-open="assign-role-modal" data-modal-title="分配角色 · 赵启（zhaoqi）" data-user-roles=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></button>
+              <button type="button" class="icon-btn icon-btn--sm" title="删除用户" data-permission="user:delete" data-toast="原型演示：删除用户需要二次确认"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+            </div></td></tr><tr data-empty-row class="is-hidden"><td colspan="7" class="table-empty">未找到匹配的数据，请调整搜索条件</td></tr></tbody>
+</table></div>
+  <div class="table-foot">
+  <span>共 18 个用户 · 第 1 / 2 页</span>
+  <div class="pagination">
+    <button type="button" class="page-btn" disabled aria-label="上一页">‹</button>
+    <button type="button" class="page-btn is-active">1</button><button type="button" class="page-btn">2</button>
+    <button type="button" class="page-btn" aria-label="下一页">›</button>
+  </div>
+</div>
+</section>
+  </main>
+  <footer class="content-foot">
+    <span>CHENGUANG AGENT · UI PROTOTYPE v3.0</span>
+    <span>PAGE / USERS</span>
+  </footer>
+</div>
+<div class="modal-backdrop" id="assign-role-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="assign-role-modal-title">
+    <div class="modal-head">
+      <div><div class="modal-title" id="assign-role-modal-title">分配角色</div><div class="modal-sub">勾选角色并保存；权限变更将在下一次请求立即生效</div></div>
+      <button type="button" class="modal-close" data-modal-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-body"><div class="stack-sm">
+          <label class="check-row"><input type="checkbox" value="admin">admin · 管理员 <span class="tag tag--neutral tag--plain">内置</span></label>
+          <label class="check-row"><input type="checkbox" value="operator">operator · 运营人员 <span class="tag tag--neutral tag--plain">内置</span></label>
+          <label class="check-row"><input type="checkbox" value="viewer">viewer · 只读访客 <span class="tag tag--neutral tag--plain">内置</span></label>
+          <label class="check-row"><input type="checkbox" value="content_ops">content_ops · 内容运营 <span class="tag tag--info tag--plain">自定义</span></label>
+        </div>
+        <div class="divider"></div>
+        <div class="info-strip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>分配角色后，用户权限为所有角色权限的并集；权限校验每次请求从数据库计算，无需重新登录。</div></div></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" data-modal-close>取消</button><button type="button" class="btn btn-primary" data-modal-close data-toast="原型演示：用户角色已更新"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg>保存角色</button></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
